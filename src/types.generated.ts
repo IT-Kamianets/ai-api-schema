@@ -146,7 +146,9 @@ export interface ToolCallEvent {
 	type: 'tool_call';
 	callId: string;
 	tool: string;
-	input: {};
+	input: {
+		[k: string]: unknown;
+	};
 	needsApproval: boolean;
 }
 /**
@@ -162,7 +164,9 @@ export interface ApprovalRequestEvent {
 	type: 'approval_request';
 	callId: string;
 	tool: string;
-	input: {};
+	input: {
+		[k: string]: unknown;
+	};
 	/**
 	 * What the tool touches, the reason it needs approval.
 	 */
@@ -245,7 +249,9 @@ export interface ToolCallPart {
 	/**
 	 * The tool input, valid against the tool's input schema.
 	 */
-	input: {};
+	input: {
+		[k: string]: unknown;
+	};
 }
 /**
  * This interface was referenced by `AiApiSchema`'s JSON-Schema

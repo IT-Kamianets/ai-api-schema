@@ -41,7 +41,7 @@
         "type": { "const": "tool_call" },
         "callId": { "type": "string", "minLength": 1 },
         "tool": { "type": "string", "minLength": 1 },
-        "input": { "type": "object", "description": "The tool input, valid against the tool's input schema." }
+        "input": { "type": "object", "additionalProperties": true, "description": "The tool input, valid against the tool's input schema." }
       },
       "required": ["type", "callId", "tool", "input"],
       "additionalProperties": false
