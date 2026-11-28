@@ -51,7 +51,7 @@
         "type": { "const": "tool_call" },
         "callId": { "type": "string", "minLength": 1 },
         "tool": { "type": "string", "minLength": 1 },
-        "input": {},
+        "input": { "type": "object" },
         "needsApproval": { "type": "boolean" }
       },
       "required": ["schemaVersion", "sessionId", "seq", "type", "callId", "tool", "input", "needsApproval"],
@@ -68,7 +68,7 @@
         "type": { "const": "approval_request" },
         "callId": { "type": "string", "minLength": 1 },
         "tool": { "type": "string", "minLength": 1 },
-        "input": {},
+        "input": { "type": "object" },
         "access": {
           "type": "array",
           "items": { "$ref": "agent.json#/$defs/Access" },

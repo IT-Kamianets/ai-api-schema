@@ -281,7 +281,9 @@ export const schemas = {
 						"type": "string",
 						"minLength": 1
 					},
-					"input": {},
+					"input": {
+						"type": "object"
+					},
 					"needsApproval": {
 						"type": "boolean"
 					}
@@ -325,7 +327,9 @@ export const schemas = {
 						"type": "string",
 						"minLength": 1
 					},
-					"input": {},
+					"input": {
+						"type": "object"
+					},
 					"access": {
 						"type": "array",
 						"items": {
@@ -579,6 +583,7 @@ export const schemas = {
 						"minLength": 1
 					},
 					"input": {
+						"type": "object",
 						"description": "The tool input, valid against the tool's input schema."
 					}
 				},
