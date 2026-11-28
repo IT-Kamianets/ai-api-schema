@@ -1,0 +1,1 @@
+{ "schemaVersion": "0.1", "sessionId": "s_01", "seq": 3, "type": "approval_request", "callId": "c_02", "tool": "unity.object.delete", "input": { "name": "Lamp_Old" }, "access": ["delete"], "summary": "Delete the object Lamp_Old from the open scene." }

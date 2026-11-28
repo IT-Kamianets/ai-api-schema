@@ -1,0 +1,1 @@
+{ "schemaVersion": "0.1", "agent": { "name": "my-agent", "version": "0.1.0", "description": "A terminal agent." }, "model": "qwen3:8b", "tools": [ { "name": "files.read", "description": "Reads a file in the project folder.", "access": ["read"] }, { "name": "files.write", "description": "Writes a file in the project folder.", "access": ["write"] } ] }

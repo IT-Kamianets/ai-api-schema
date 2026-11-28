@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Approval",
+  "description": "The user's answer to an approval_request. Body of POST /v1/sessions/{id}/approvals.",
+  "type": "object",
+  "properties": {
+    "callId": { "type": "string", "minLength": 1 },
+    "approved": { "type": "boolean" },
+    "remember": {
+      "type": "boolean",
+      "description": "Approve this tool for the rest of the session without asking again. Ignored when approved is false."
+    },
+    "reason": { "type": "string", "description": "Why the user denied it; passed to the model." }
+  },
+  "required": ["callId", "approved"],
+  "additionalProperties": false
+}

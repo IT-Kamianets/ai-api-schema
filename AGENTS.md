@@ -10,15 +10,17 @@ The framework documentation is the source of truth for what this package does:
 - Architecture: https://ai.itkamianets.com/docs/architecture
 - Security: https://ai.itkamianets.com/docs/security
 
-Status: initialized. `src/index.ts` only exports `packageName`; the planned API is in `README.md`.
+Status: 0.1.0 draft. Six schema files in `schemas/`, generated types and schema objects in `src/*.generated.ts`,
+an example of every event and object in `examples/`, validated by `test/schema.test.js` with Ajv (2020-12).
 
 ## Stack and commands
 
 - Node.js 24 LTS, TypeScript 7, ESM only, as few runtime dependencies as possible.
-- `npm test` builds `src/` to `dist/` and runs `node --test` on `test/**/*.test.js`. Tests import from `dist/`.
+- `npm run generate` writes `src/types.generated.ts` and `src/schemas.generated.ts` from `schemas/`.
+- `npm test` generates, builds `src/` to `dist/` and runs `node --test` on `test/**/*.test.js`. Tests import from `dist/`.
 - CI (`.github/workflows/ci.yml`) runs `npm test` on every push to `master` and on pull requests.
-- Release: set `version` in `package.json`, push an annotated tag `vX.Y.Z`, create a GitHub release with
-  notes. `.github/workflows/publish.yml` publishes to npm with provenance when the `NPM_TOKEN` secret exists.
+- Do not publish, tag or create releases: the owner releases. Other packages depend on this one through
+  `github:IT-Kamianets/ai-api-schema`; the `prepare` script builds it on install.
 
 ## Framework rules
 
@@ -33,14 +35,16 @@ Status: initialized. `src/index.ts` only exports `packageName`; the planned API 
 
 - The JSON Schema files are the source of truth; TypeScript types are generated from them, never written by hand.
 - Every breaking change is a new major version. Every response carries the schema version.
-- No runtime code beyond the generated types: the schema must be usable from any stack that reads JSON.
+- Runtime code stays tiny: generated types and schema objects, `endpoints`, `SCHEMA_VERSION`, `isCompatible`.
+  The schema must stay usable from any stack that reads JSON.
+- Every schema file compiles in Ajv strict mode; every event type has an example in `examples/`.
+- Type names are unique across all schema files (the generator merges them).
+- Change a schema here first, then the `ai-core` HTTP API, and bump `SCHEMA_VERSION` with every breaking change.
 
 ## Next steps
 
-- Draft `session`, `message`, `event` and `approval` together with the first `ai-core` HTTP API.
-- Generate TypeScript types from the schema in the build.
-- An example for every event, validated in the tests.
-- Version 1 with the first `ai-core` release.
+- Version 1 with the first `ai-core` release, after the HTTP API security questions are answered.
+- Pairing: how an app gets the agent's token (today the agent prints it).
 
 ## Writing and commits
 

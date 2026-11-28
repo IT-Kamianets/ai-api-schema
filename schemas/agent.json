@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentInfo",
+  "description": "What an agent is and what it can do. Returned by GET /v1/info, the first call an app makes.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": { "$ref": "session.json#/$defs/SchemaVersion" },
+    "agent": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["name", "version"],
+      "additionalProperties": false
+    },
+    "model": { "type": "string", "description": "The model new sessions use." },
+    "tools": { "type": "array", "items": { "$ref": "#/$defs/ToolInfo" } }
+  },
+  "required": ["schemaVersion", "agent", "model", "tools"],
+  "additionalProperties": false,
+  "$defs": {
+    "Access": {
+      "title": "Access",
+      "description": "What a tool touches. read runs without asking; every other kind needs the user's approval unless the user allowed it for the session.",
+      "enum": ["read", "write", "delete", "execute", "network", "install", "publish"]
+    },
+    "ToolInfo": {
+      "title": "ToolInfo",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "access": { "type": "array", "items": { "$ref": "#/$defs/Access" } }
+      },
+      "required": ["name", "description", "access"],
+      "additionalProperties": false
+    },
+    "ErrorCode": {
+      "title": "ErrorCode",
+      "enum": ["bad_request", "unauthorized", "not_found", "busy", "provider_error", "tool_error", "internal"]
+    },
+    "ErrorResponse": {
+      "title": "ErrorResponse",
+      "description": "The body of every HTTP error response.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "$ref": "session.json#/$defs/SchemaVersion" },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": { "$ref": "#/$defs/ErrorCode" },
+            "message": { "type": "string" }
+          },
+          "required": ["code", "message"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["schemaVersion", "error"],
+      "additionalProperties": false
+    }
+  }
+}

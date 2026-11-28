@@ -1,0 +1,1 @@
+{ "schemaVersion": "0.1", "sessionId": "s_01", "seq": 2, "type": "tool_call", "callId": "c_01", "tool": "unity.object.create", "input": { "primitive": "Cube", "position": { "x": 0, "y": 1.2, "z": 0 } }, "needsApproval": false }

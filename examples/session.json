@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "0.1",
+  "id": "s_01",
+  "agent": "my-agent",
+  "model": "qwen3:8b",
+  "title": "Red cube",
+  "createdAt": "2026-11-29T10:00:00.000Z",
+  "updatedAt": "2026-11-29T10:00:05.000Z",
+  "messages": [
+    { "id": "m_01", "role": "user", "content": [{ "type": "text", "text": "Put a red cube on the table" }], "createdAt": "2026-11-29T10:00:00.000Z" },
+    { "id": "m_02", "role": "assistant", "content": [
+      { "type": "text", "text": "I will put a red cube on the table." },
+      { "type": "tool_call", "callId": "c_01", "tool": "unity.object.create", "input": { "primitive": "Cube" } }
+    ], "createdAt": "2026-11-29T10:00:02.000Z" },
+    { "id": "m_03", "role": "tool", "content": [
+      { "type": "tool_result", "callId": "c_01", "tool": "unity.object.create", "output": "Created Cube.", "isError": false }
+    ], "createdAt": "2026-11-29T10:00:03.000Z" }
+  ]
+}

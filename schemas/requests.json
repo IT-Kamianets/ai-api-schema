@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Requests",
+  "description": "Request bodies an app sends to the agent.",
+  "$defs": {
+    "CreateSessionRequest": {
+      "title": "CreateSessionRequest",
+      "description": "Body of POST /v1/sessions. Everything is optional.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "model": { "type": "string", "description": "A model other than the agent's default, if the provider has it." }
+      },
+      "additionalProperties": false
+    },
+    "SendMessageRequest": {
+      "title": "SendMessageRequest",
+      "description": "Body of POST /v1/sessions/{id}/messages.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string", "minLength": 1 }
+      },
+      "required": ["text"],
+      "additionalProperties": false
+    }
+  }
+}

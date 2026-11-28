@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Event",
+  "description": "One streamed event of an agent turn, told apart by its type field. POST /v1/sessions/{id}/messages answers with a text/event-stream of these, one JSON object per data line.",
+  "oneOf": [
+    { "$ref": "#/$defs/MessageStartEvent" },
+    { "$ref": "#/$defs/TextEvent" },
+    { "$ref": "#/$defs/ToolCallEvent" },
+    { "$ref": "#/$defs/ApprovalRequestEvent" },
+    { "$ref": "#/$defs/ToolResultEvent" },
+    { "$ref": "#/$defs/ErrorEvent" },
+    { "$ref": "#/$defs/DoneEvent" }
+  ],
+  "$defs": {
+    "MessageStartEvent": {
+      "title": "MessageStartEvent",
+      "description": "The agent starts a new assistant message.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "$ref": "session.json#/$defs/SchemaVersion" },
+        "sessionId": { "type": "string", "minLength": 1 },
+        "seq": { "type": "integer", "minimum": 0 },
+        "type": { "const": "message_start" },
+        "messageId": { "type": "string", "minLength": 1 }
+      },
+      "required": ["schemaVersion", "sessionId", "seq", "type", "messageId"],
+      "additionalProperties": false
+    },
+    "TextEvent": {
+      "title": "TextEvent",
+      "description": "A piece of the agent's reply text, to append to what came before.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "$ref": "session.json#/$defs/SchemaVersion" },
+        "sessionId": { "type": "string", "minLength": 1 },
+        "seq": { "type": "integer", "minimum": 0 },
+        "type": { "const": "text" },
+        "delta": { "type": "string" }
+      },
+      "required": ["schemaVersion", "sessionId", "seq", "type", "delta"],
+      "additionalProperties": false
+    },
+    "ToolCallEvent": {
+      "title": "ToolCallEvent",
+      "description": "The model asked for a tool. If needsApproval is true, an approval_request follows and the tool waits for the user.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "$ref": "session.json#/$defs/SchemaVersion" },
+        "sessionId": { "type": "string", "minLength": 1 },
+        "seq": { "type": "integer", "minimum": 0 },
+        "type": { "const": "tool_call" },
+        "callId": { "type": "string", "minLength": 1 },
+        "tool": { "type": "string", "minLength": 1 },
+        "input": {},
+        "needsApproval": { "type": "boolean" }
+      },
+      "required": ["schemaVersion", "sessionId", "seq", "type", "callId", "tool", "input", "needsApproval"],
+      "additionalProperties": false
+    },
+    "ApprovalRequestEvent": {
+      "title": "ApprovalRequestEvent",
+      "description": "A tool needs the user's approval. Answer with POST /v1/sessions/{id}/approvals.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "$ref": "session.json#/$defs/SchemaVersion" },
+        "sessionId": { "type": "string", "minLength": 1 },
+        "seq": { "type": "integer", "minimum": 0 },
+        "type": { "const": "approval_request" },
+        "callId": { "type": "string", "minLength": 1 },
+        "tool": { "type": "string", "minLength": 1 },
+        "input": {},
+        "access": {
+          "type": "array",
+          "items": { "$ref": "agent.json#/$defs/Access" },
+          "description": "What the tool touches, the reason it needs approval."
+        },
+        "summary": { "type": "string", "description": "One line for the user: what will happen if they approve." }
+      },
+      "required": ["schemaVersion", "sessionId", "seq", "type", "callId", "tool", "input", "access", "summary"],
+      "additionalProperties": false
+    },
+    "ToolResultEvent": {
+      "title": "ToolResultEvent",
+      "description": "A tool finished, failed or was denied.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "$ref": "session.json#/$defs/SchemaVersion" },
+        "sessionId": { "type": "string", "minLength": 1 },
+        "seq": { "type": "integer", "minimum": 0 },
+        "type": { "const": "tool_result" },
+        "callId": { "type": "string", "minLength": 1 },
+        "tool": { "type": "string", "minLength": 1 },
+        "output": { "type": "string" },
+        "isError": { "type": "boolean" }
+      },
+      "required": ["schemaVersion", "sessionId", "seq", "type", "callId", "tool", "output", "isError"],
+      "additionalProperties": false
+    },
+    "ErrorEvent": {
+      "title": "ErrorEvent",
+      "description": "Something went wrong in the turn. A done event with stopReason error follows.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "$ref": "session.json#/$defs/SchemaVersion" },
+        "sessionId": { "type": "string", "minLength": 1 },
+        "seq": { "type": "integer", "minimum": 0 },
+        "type": { "const": "error" },
+        "code": { "$ref": "agent.json#/$defs/ErrorCode" },
+        "message": { "type": "string" }
+      },
+      "required": ["schemaVersion", "sessionId", "seq", "type", "code", "message"],
+      "additionalProperties": false
+    },
+    "DoneEvent": {
+      "title": "DoneEvent",
+      "description": "The turn is over. It is always the last event of a stream.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "$ref": "session.json#/$defs/SchemaVersion" },
+        "sessionId": { "type": "string", "minLength": 1 },
+        "seq": { "type": "integer", "minimum": 0 },
+        "type": { "const": "done" },
+        "stopReason": { "enum": ["end", "cancelled", "error", "max_steps"] },
+        "usage": { "$ref": "#/$defs/Usage" }
+      },
+      "required": ["schemaVersion", "sessionId", "seq", "type", "stopReason"],
+      "additionalProperties": false
+    },
+    "Usage": {
+      "title": "Usage",
+      "description": "Tokens used by the turn, when the provider reports them.",
+      "type": "object",
+      "properties": {
+        "inputTokens": { "type": "integer", "minimum": 0 },
+        "outputTokens": { "type": "integer", "minimum": 0 }
+      },
+      "required": ["inputTokens", "outputTokens"],
+      "additionalProperties": false
+    }
+  }
+}

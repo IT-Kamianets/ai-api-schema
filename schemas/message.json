@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Message",
+  "description": "One message in a session, from the user, the agent (assistant) or a tool.",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "role": { "enum": ["user", "assistant", "tool"] },
+    "content": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Part" }
+    },
+    "createdAt": { "type": "string", "format": "date-time" }
+  },
+  "required": ["id", "role", "content", "createdAt"],
+  "additionalProperties": false,
+  "$defs": {
+    "Part": {
+      "title": "Part",
+      "description": "One piece of a message: text, a tool call made by the agent, or the result of a tool.",
+      "oneOf": [
+        { "$ref": "#/$defs/TextPart" },
+        { "$ref": "#/$defs/ToolCallPart" },
+        { "$ref": "#/$defs/ToolResultPart" }
+      ]
+    },
+    "TextPart": {
+      "title": "TextPart",
+      "type": "object",
+      "properties": {
+        "type": { "const": "text" },
+        "text": { "type": "string" }
+      },
+      "required": ["type", "text"],
+      "additionalProperties": false
+    },
+    "ToolCallPart": {
+      "title": "ToolCallPart",
+      "type": "object",
+      "properties": {
+        "type": { "const": "tool_call" },
+        "callId": { "type": "string", "minLength": 1 },
+        "tool": { "type": "string", "minLength": 1 },
+        "input": { "description": "The tool input, valid against the tool's input schema." }
+      },
+      "required": ["type", "callId", "tool", "input"],
+      "additionalProperties": false
+    },
+    "ToolResultPart": {
+      "title": "ToolResultPart",
+      "type": "object",
+      "properties": {
+        "type": { "const": "tool_result" },
+        "callId": { "type": "string", "minLength": 1 },
+        "tool": { "type": "string", "minLength": 1 },
+        "output": { "type": "string", "description": "What the tool returned, as text for the model." },
+        "isError": { "type": "boolean" }
+      },
+      "required": ["type", "callId", "tool", "output", "isError"],
+      "additionalProperties": false
+    }
+  }
+}
