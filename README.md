@@ -16,7 +16,7 @@ implements the schema; apps validate against it.
 Not on npm yet. Depend on the repository:
 
 ```bash
-npm install github:IT-Kamianets/ai-api-schema
+npm install @wawjs/ai-api-schema
 ```
 
 Or copy the files in `schemas/` into a project in any language.
@@ -78,7 +78,7 @@ data: {"schemaVersion":"0.1","sessionId":"s_01","seq":2,"type":"tool_call","call
 ## Use it in TypeScript
 
 ```ts
-import { type Event, isCompatible, SCHEMA_VERSION, schemas } from 'ai-api-schema';
+import { type Event, isCompatible, SCHEMA_VERSION, schemas } from '@wawjs/ai-api-schema';
 import Ajv2020 from 'ajv/dist/2020.js';
 
 const ajv = new Ajv2020();

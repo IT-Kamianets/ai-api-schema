@@ -1,5 +1,5 @@
 {
-  "name": "ai-api-schema",
+  "name": "@wawjs/ai-api-schema",
   "version": "0.1.0",
   "description": "The contract between an agent and its apps: HTTP endpoints, streaming events, sessions and tool calls as JSON Schema.",
   "license": "MIT",
@@ -42,8 +42,7 @@
     "ai-itkp"
   ],
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   },
   "scripts": {
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",

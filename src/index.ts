@@ -10,7 +10,7 @@ export * from './types.generated.js';
 export { schemas } from './schemas.generated.js';
 
 /** The npm name of this package. */
-export const packageName = 'ai-api-schema';
+export const packageName = '@wawjs/ai-api-schema';
 
 /**
  * The schema version this package describes, major.minor. Agents put it in every response and
