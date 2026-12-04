@@ -16,7 +16,7 @@ export const packageName = '@wawjs/ai-api-schema';
  * The schema version this package describes, major.minor. Agents put it in every response and
  * event as schemaVersion; an app built for an older major version should refuse to talk.
  */
-export const SCHEMA_VERSION = '0.1';
+export const SCHEMA_VERSION = '0.2';
 
 /** The HTTP endpoints of the agent API. Every path is under the agent's base URL. */
 export const endpoints = [
@@ -24,6 +24,8 @@ export const endpoints = [
 	{ method: 'GET', path: '/v1/sessions', request: null, response: 'SessionList' },
 	{ method: 'POST', path: '/v1/sessions', request: 'CreateSessionRequest', response: 'Session' },
 	{ method: 'GET', path: '/v1/sessions/{id}', request: null, response: 'Session' },
+	{ method: 'PATCH', path: '/v1/sessions/{id}', request: 'UpdateSessionRequest', response: 'Session' },
+	{ method: 'DELETE', path: '/v1/sessions/{id}', request: null, response: null },
 	{
 		method: 'POST',
 		path: '/v1/sessions/{id}/messages',
@@ -32,6 +34,10 @@ export const endpoints = [
 	},
 	{ method: 'POST', path: '/v1/sessions/{id}/approvals', request: 'Approval', response: null },
 	{ method: 'POST', path: '/v1/sessions/{id}/cancel', request: null, response: null },
+	{ method: 'GET', path: '/v1/projects', request: null, response: 'ProjectList' },
+	{ method: 'POST', path: '/v1/projects', request: 'CreateProjectRequest', response: 'Project' },
+	{ method: 'PATCH', path: '/v1/projects/{id}', request: 'UpdateProjectRequest', response: 'Project' },
+	{ method: 'DELETE', path: '/v1/projects/{id}', request: null, response: null },
 ] as const;
 
 export type Endpoint = (typeof endpoints)[number];

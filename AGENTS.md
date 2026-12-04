@@ -10,7 +10,7 @@ The framework documentation is the source of truth for what this package does:
 - Architecture: https://ai.itkamianets.com/docs/architecture
 - Security: https://ai.itkamianets.com/docs/security
 
-Status: 0.1.0 draft. Six schema files in `schemas/`, generated types and schema objects in `src/*.generated.ts`,
+Status: 0.2.0 draft (adds projects and session update/delete to 0.1). Seven schema files in `schemas/`, generated types and schema objects in `src/*.generated.ts`,
 an example of every event and object in `examples/`, validated by `test/schema.test.js` with Ajv (2020-12).
 
 ## Stack and commands

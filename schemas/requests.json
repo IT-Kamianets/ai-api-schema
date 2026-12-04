@@ -8,8 +8,37 @@
       "description": "Body of POST /v1/sessions. Everything is optional.",
       "type": "object",
       "properties": {
-        "title": { "type": "string" },
-        "model": { "type": "string", "description": "A model other than the agent's default, if the provider has it." }
+        "title": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string",
+          "description": "A model other than the agent's default, if the provider has it."
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Put the new session in this project."
+        }
+      },
+      "additionalProperties": false
+    },
+    "UpdateSessionRequest": {
+      "title": "UpdateSessionRequest",
+      "description": "Body of PATCH /v1/sessions/{id}. Only the fields given change; projectId null takes the session out of its project.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projectId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
       },
       "additionalProperties": false
     },
@@ -18,10 +47,59 @@
       "description": "Body of POST /v1/sessions/{id}/messages.",
       "type": "object",
       "properties": {
-        "text": { "type": "string", "minLength": 1 }
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
       },
-      "required": ["text"],
+      "required": [
+        "text"
+      ],
       "additionalProperties": false
+    },
+    "CreateProjectRequest": {
+      "title": "CreateProjectRequest",
+      "description": "Body of POST /v1/projects.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "folder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$",
+          "description": "The folder to use, relative to the agent's workspace root. Default: one named after the project id. Refused when the agent has no workspace root."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "UpdateProjectRequest": {
+      "title": "UpdateProjectRequest",
+      "description": "Body of PATCH /v1/projects/{id}. Only the fields given change.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "folder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$",
+          "description": "Move the project to another folder name under the workspace root (the folder itself is not moved on disk)."
+        }
+      },
+      "additionalProperties": false,
+      "minProperties": 1
     }
   }
 }

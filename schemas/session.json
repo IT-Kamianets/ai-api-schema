@@ -4,19 +4,54 @@
   "description": "A saved conversation with an agent. Returned by POST /v1/sessions and GET /v1/sessions/{id}.",
   "type": "object",
   "properties": {
-    "schemaVersion": { "$ref": "#/$defs/SchemaVersion" },
-    "id": { "type": "string", "minLength": 1 },
-    "agent": { "type": "string", "minLength": 1, "description": "The agent's name." },
-    "model": { "type": "string", "description": "The model the session runs on." },
-    "title": { "type": "string" },
-    "createdAt": { "type": "string", "format": "date-time" },
-    "updatedAt": { "type": "string", "format": "date-time" },
+    "schemaVersion": {
+      "$ref": "#/$defs/SchemaVersion"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "agent": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The agent's name."
+    },
+    "model": {
+      "type": "string",
+      "description": "The model the session runs on."
+    },
+    "title": {
+      "type": "string"
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The project the session belongs to. Absent when it is in no project."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
     "messages": {
       "type": "array",
-      "items": { "$ref": "message.json" }
+      "items": {
+        "$ref": "message.json"
+      }
     }
   },
-  "required": ["schemaVersion", "id", "agent", "model", "createdAt", "updatedAt", "messages"],
+  "required": [
+    "schemaVersion",
+    "id",
+    "agent",
+    "model",
+    "createdAt",
+    "updatedAt",
+    "messages"
+  ],
   "additionalProperties": false,
   "$defs": {
     "SchemaVersion": {
@@ -30,25 +65,66 @@
       "description": "A session without its messages, as listed by GET /v1/sessions.",
       "type": "object",
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "agent": { "type": "string", "minLength": 1 },
-        "model": { "type": "string" },
-        "title": { "type": "string" },
-        "createdAt": { "type": "string", "format": "date-time" },
-        "updatedAt": { "type": "string", "format": "date-time" },
-        "messageCount": { "type": "integer", "minimum": 0 }
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The project the session belongs to. Absent when it is in no project."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "messageCount": {
+          "type": "integer",
+          "minimum": 0
+        }
       },
-      "required": ["id", "agent", "model", "createdAt", "updatedAt", "messageCount"],
+      "required": [
+        "id",
+        "agent",
+        "model",
+        "createdAt",
+        "updatedAt",
+        "messageCount"
+      ],
       "additionalProperties": false
     },
     "SessionList": {
       "title": "SessionList",
       "type": "object",
       "properties": {
-        "schemaVersion": { "$ref": "#/$defs/SchemaVersion" },
-        "sessions": { "type": "array", "items": { "$ref": "#/$defs/SessionSummary" } }
+        "schemaVersion": {
+          "$ref": "#/$defs/SchemaVersion"
+        },
+        "sessions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SessionSummary"
+          }
+        }
       },
-      "required": ["schemaVersion", "sessions"],
+      "required": [
+        "schemaVersion",
+        "sessions"
+      ],
       "additionalProperties": false
     }
   }

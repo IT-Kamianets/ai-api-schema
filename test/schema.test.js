@@ -21,6 +21,11 @@ const exampleSchemas = {
 	'error-response.json': ['agent.json', 'ErrorResponse'],
 	'create-session.request.json': ['requests.json', 'CreateSessionRequest'],
 	'send-message.request.json': ['requests.json', 'SendMessageRequest'],
+	'update-session.request.json': ['requests.json', 'UpdateSessionRequest'],
+	'create-project.request.json': ['requests.json', 'CreateProjectRequest'],
+	'update-project.request.json': ['requests.json', 'UpdateProjectRequest'],
+	'project.json': ['project.json'],
+	'project-list.json': ['project.json', 'ProjectList'],
 };
 
 const examplesDir = new URL('../examples/', import.meta.url);
@@ -81,6 +86,7 @@ test('every endpoint names schema types that exist', () => {
 test('isCompatible follows the version rules', () => {
 	assert.equal(isCompatible('0.1', '0.1'), true);
 	assert.equal(isCompatible('0.2', '0.1'), false);
+	assert.equal(isCompatible('0.2', '0.2'), true);
 	assert.equal(isCompatible('1.4', '1.0'), true);
 	assert.equal(isCompatible('2.0', '1.9'), false);
 	assert.equal(isCompatible('x', '0.1'), false);

@@ -1,1 +1,1 @@
-{ "schemaVersion": "0.1", "sessionId": "s_01", "seq": 4, "type": "tool_result", "callId": "c_01", "tool": "unity.object.create", "output": "Created Cube at (0, 1.2, 0).", "isError": false }
+{ "schemaVersion": "0.2", "sessionId": "s_01", "seq": 4, "type": "tool_result", "callId": "c_01", "tool": "unity.object.create", "output": "Created Cube at (0, 1.2, 0).", "isError": false }

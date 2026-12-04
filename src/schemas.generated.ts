@@ -632,6 +632,78 @@ export const schemas = {
 			}
 		}
 	},
+	"project.json": {
+		"$schema": "https://json-schema.org/draft/2020-12/schema",
+		"title": "Project",
+		"description": "A named group of sessions, kept by the agent. Returned by POST /v1/projects and PATCH /v1/projects/{id}. Deleting a project keeps its sessions; they are then in no project.",
+		"type": "object",
+		"properties": {
+			"schemaVersion": {
+				"$ref": "session.json#/$defs/SchemaVersion"
+			},
+			"id": {
+				"type": "string",
+				"minLength": 1
+			},
+			"name": {
+				"type": "string",
+				"minLength": 1,
+				"maxLength": 120
+			},
+			"folder": {
+				"type": "string",
+				"minLength": 1,
+				"maxLength": 200,
+				"pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$",
+				"description": "The project's workspace folder, relative to the agent's workspace root; sessions in the project work there. Only agents with a workspace root (usually on a server) have project folders."
+			},
+			"createdAt": {
+				"type": "string",
+				"format": "date-time"
+			},
+			"updatedAt": {
+				"type": "string",
+				"format": "date-time"
+			},
+			"sessionCount": {
+				"type": "integer",
+				"minimum": 0,
+				"description": "How many sessions are in the project."
+			}
+		},
+		"required": [
+			"schemaVersion",
+			"id",
+			"name",
+			"createdAt",
+			"updatedAt",
+			"sessionCount"
+		],
+		"additionalProperties": false,
+		"$defs": {
+			"ProjectList": {
+				"title": "ProjectList",
+				"description": "Returned by GET /v1/projects, most recently updated first.",
+				"type": "object",
+				"properties": {
+					"schemaVersion": {
+						"$ref": "session.json#/$defs/SchemaVersion"
+					},
+					"projects": {
+						"type": "array",
+						"items": {
+							"$ref": "project.json"
+						}
+					}
+				},
+				"required": [
+					"schemaVersion",
+					"projects"
+				],
+				"additionalProperties": false
+			}
+		}
+	},
 	"requests.json": {
 		"$schema": "https://json-schema.org/draft/2020-12/schema",
 		"title": "Requests",
@@ -648,6 +720,30 @@ export const schemas = {
 					"model": {
 						"type": "string",
 						"description": "A model other than the agent's default, if the provider has it."
+					},
+					"projectId": {
+						"type": "string",
+						"minLength": 1,
+						"description": "Put the new session in this project."
+					}
+				},
+				"additionalProperties": false
+			},
+			"UpdateSessionRequest": {
+				"title": "UpdateSessionRequest",
+				"description": "Body of PATCH /v1/sessions/{id}. Only the fields given change; projectId null takes the session out of its project.",
+				"type": "object",
+				"properties": {
+					"title": {
+						"type": "string",
+						"minLength": 1
+					},
+					"projectId": {
+						"type": [
+							"string",
+							"null"
+						],
+						"minLength": 1
 					}
 				},
 				"additionalProperties": false
@@ -666,6 +762,50 @@ export const schemas = {
 					"text"
 				],
 				"additionalProperties": false
+			},
+			"CreateProjectRequest": {
+				"title": "CreateProjectRequest",
+				"description": "Body of POST /v1/projects.",
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 120
+					},
+					"folder": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 200,
+						"pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$",
+						"description": "The folder to use, relative to the agent's workspace root. Default: one named after the project id. Refused when the agent has no workspace root."
+					}
+				},
+				"required": [
+					"name"
+				],
+				"additionalProperties": false
+			},
+			"UpdateProjectRequest": {
+				"title": "UpdateProjectRequest",
+				"description": "Body of PATCH /v1/projects/{id}. Only the fields given change.",
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 120
+					},
+					"folder": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 200,
+						"pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$",
+						"description": "Move the project to another folder name under the workspace root (the folder itself is not moved on disk)."
+					}
+				},
+				"additionalProperties": false,
+				"minProperties": 1
 			}
 		}
 	},
@@ -693,6 +833,11 @@ export const schemas = {
 			},
 			"title": {
 				"type": "string"
+			},
+			"projectId": {
+				"type": "string",
+				"minLength": 1,
+				"description": "The project the session belongs to. Absent when it is in no project."
 			},
 			"createdAt": {
 				"type": "string",
@@ -744,6 +889,11 @@ export const schemas = {
 					},
 					"title": {
 						"type": "string"
+					},
+					"projectId": {
+						"type": "string",
+						"minLength": 1,
+						"description": "The project the session belongs to. Absent when it is in no project."
 					},
 					"createdAt": {
 						"type": "string",

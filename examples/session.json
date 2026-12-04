@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.1",
+  "schemaVersion": "0.2",
   "id": "s_01",
   "agent": "my-agent",
   "model": "qwen3:8b",

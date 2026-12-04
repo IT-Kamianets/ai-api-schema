@@ -4,7 +4,7 @@ The contract between an agent of the [IT Kamianets AI Framework](https://ai.itka
 and its apps: HTTP endpoints, streaming events, sessions and tool calls as JSON Schema, with TypeScript
 types generated from it. Layer **Schemas**.
 
-> Status: **0.1.0, draft**. Not published to npm. The schema may change until version 1, which comes
+> Status: **0.2.0, draft**. On npm as `@wawjs/ai-api-schema`. The schema may change until version 1, which comes
 > with the first `ai-core` release.
 
 Apps that drive an agent (web, phone and desktop clients) are often written by other developers in other
@@ -45,9 +45,18 @@ and every event carries `schemaVersion`.
 | `GET /v1/sessions` | | `SessionList` |
 | `POST /v1/sessions` | `CreateSessionRequest` | `Session` (201) |
 | `GET /v1/sessions/{id}` | | `Session` |
+| `PATCH /v1/sessions/{id}` | `UpdateSessionRequest` (title, project) | `Session` |
+| `DELETE /v1/sessions/{id}` | | 204 |
 | `POST /v1/sessions/{id}/messages` | `SendMessageRequest` | `text/event-stream` of `Event` |
 | `POST /v1/sessions/{id}/approvals` | `Approval` | 204 |
 | `POST /v1/sessions/{id}/cancel` | | 204 |
+| `GET /v1/projects` | | `ProjectList` |
+| `POST /v1/projects` | `CreateProjectRequest` | `Project` (201) |
+| `PATCH /v1/projects/{id}` | `UpdateProjectRequest` | `Project` |
+| `DELETE /v1/projects/{id}` | | 204 (its sessions stay, in no project) |
+
+Projects are named groups of sessions kept by the agent, so a terminal user and every app see the same
+ones. A session names its project in `projectId`.
 
 Errors answer with an HTTP status and an `ErrorResponse`. A request without the agent's token gets 401
 (how apps get the token is an open security question of the framework; today the agent prints it).
@@ -58,11 +67,11 @@ Errors answer with an HTTP status and an `ErrorResponse`. A request without the 
 numbered by `seq` from 0:
 
 ```text
-data: {"schemaVersion":"0.1","sessionId":"s_01","seq":0,"type":"message_start","messageId":"m_02"}
+data: {"schemaVersion":"0.2","sessionId":"s_01","seq":0,"type":"message_start","messageId":"m_02"}
 
-data: {"schemaVersion":"0.1","sessionId":"s_01","seq":1,"type":"text","delta":"I will put a red cube on the table."}
+data: {"schemaVersion":"0.2","sessionId":"s_01","seq":1,"type":"text","delta":"I will put a red cube on the table."}
 
-data: {"schemaVersion":"0.1","sessionId":"s_01","seq":2,"type":"tool_call","callId":"c_01","tool":"unity.object.create","input":{"primitive":"Cube"},"needsApproval":false}
+data: {"schemaVersion":"0.2","sessionId":"s_01","seq":2,"type":"tool_call","callId":"c_01","tool":"unity.object.create","input":{"primitive":"Cube"},"needsApproval":false}
 ```
 
 | `type` | Meaning |

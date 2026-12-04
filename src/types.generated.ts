@@ -280,6 +280,37 @@ export interface Message {
 	createdAt: string;
 }
 /**
+ * Returned by GET /v1/projects, most recently updated first.
+ *
+ * This interface was referenced by `AiApiSchema`'s JSON-Schema
+ * via the `definition` "ProjectList".
+ */
+export interface ProjectList {
+	schemaVersion: SchemaVersion;
+	projects: Project[];
+}
+/**
+ * A named group of sessions, kept by the agent. Returned by POST /v1/projects and PATCH /v1/projects/{id}. Deleting a project keeps its sessions; they are then in no project.
+ *
+ * This interface was referenced by `AiApiSchema`'s JSON-Schema
+ * via the `definition` "Project".
+ */
+export interface Project {
+	schemaVersion: SchemaVersion;
+	id: string;
+	name: string;
+	/**
+	 * The project's workspace folder, relative to the agent's workspace root; sessions in the project work there. Only agents with a workspace root (usually on a server) have project folders.
+	 */
+	folder?: string;
+	createdAt: string;
+	updatedAt: string;
+	/**
+	 * How many sessions are in the project.
+	 */
+	sessionCount: number;
+}
+/**
  * Body of POST /v1/sessions. Everything is optional.
  *
  * This interface was referenced by `AiApiSchema`'s JSON-Schema
@@ -291,6 +322,20 @@ export interface CreateSessionRequest {
 	 * A model other than the agent's default, if the provider has it.
 	 */
 	model?: string;
+	/**
+	 * Put the new session in this project.
+	 */
+	projectId?: string;
+}
+/**
+ * Body of PATCH /v1/sessions/{id}. Only the fields given change; projectId null takes the session out of its project.
+ *
+ * This interface was referenced by `AiApiSchema`'s JSON-Schema
+ * via the `definition` "UpdateSessionRequest".
+ */
+export interface UpdateSessionRequest {
+	title?: string;
+	projectId?: string | null;
 }
 /**
  * Body of POST /v1/sessions/{id}/messages.
@@ -300,6 +345,32 @@ export interface CreateSessionRequest {
  */
 export interface SendMessageRequest {
 	text: string;
+}
+/**
+ * Body of POST /v1/projects.
+ *
+ * This interface was referenced by `AiApiSchema`'s JSON-Schema
+ * via the `definition` "CreateProjectRequest".
+ */
+export interface CreateProjectRequest {
+	name: string;
+	/**
+	 * The folder to use, relative to the agent's workspace root. Default: one named after the project id. Refused when the agent has no workspace root.
+	 */
+	folder?: string;
+}
+/**
+ * Body of PATCH /v1/projects/{id}. Only the fields given change.
+ *
+ * This interface was referenced by `AiApiSchema`'s JSON-Schema
+ * via the `definition` "UpdateProjectRequest".
+ */
+export interface UpdateProjectRequest {
+	name?: string;
+	/**
+	 * Move the project to another folder name under the workspace root (the folder itself is not moved on disk).
+	 */
+	folder?: string;
 }
 /**
  * A session without its messages, as listed by GET /v1/sessions.
@@ -312,6 +383,10 @@ export interface SessionSummary {
 	agent: string;
 	model: string;
 	title?: string;
+	/**
+	 * The project the session belongs to. Absent when it is in no project.
+	 */
+	projectId?: string;
 	createdAt: string;
 	updatedAt: string;
 	messageCount: number;
@@ -342,6 +417,10 @@ export interface Session {
 	 */
 	model: string;
 	title?: string;
+	/**
+	 * The project the session belongs to. Absent when it is in no project.
+	 */
+	projectId?: string;
 	createdAt: string;
 	updatedAt: string;
 	messages: Message[];

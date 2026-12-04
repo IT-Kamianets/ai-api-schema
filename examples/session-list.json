@@ -1,1 +1,1 @@
-{ "schemaVersion": "0.1", "sessions": [ { "id": "s_01", "agent": "my-agent", "model": "qwen3:8b", "title": "Red cube", "createdAt": "2026-11-29T10:00:00.000Z", "updatedAt": "2026-11-29T10:00:05.000Z", "messageCount": 3 } ] }
+{ "schemaVersion": "0.2", "sessions": [ { "id": "s_01", "agent": "my-agent", "model": "qwen3:8b", "title": "Red cube", "projectId": "p_01", "createdAt": "2026-11-29T10:00:00.000Z", "updatedAt": "2026-11-29T10:00:05.000Z", "messageCount": 3 } ] }

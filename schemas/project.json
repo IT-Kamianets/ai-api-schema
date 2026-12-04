@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project",
+  "description": "A named group of sessions, kept by the agent. Returned by POST /v1/projects and PATCH /v1/projects/{id}. Deleting a project keeps its sessions; they are then in no project.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "session.json#/$defs/SchemaVersion"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "folder": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$",
+      "description": "The project's workspace folder, relative to the agent's workspace root; sessions in the project work there. Only agents with a workspace root (usually on a server) have project folders."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sessionCount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many sessions are in the project."
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "createdAt",
+    "updatedAt",
+    "sessionCount"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "ProjectList": {
+      "title": "ProjectList",
+      "description": "Returned by GET /v1/projects, most recently updated first.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "session.json#/$defs/SchemaVersion"
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "$ref": "project.json"
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "projects"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
