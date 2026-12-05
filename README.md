@@ -13,7 +13,6 @@ implements the schema; apps validate against it.
 
 ## Install
 
-Not on npm yet. Depend on the repository:
 
 ```bash
 npm install @wawjs/ai-api-schema
