@@ -21,6 +21,7 @@ export const SCHEMA_VERSION = '0.2';
 /** The HTTP endpoints of the agent API. Every path is under the agent's base URL. */
 export const endpoints = [
 	{ method: 'GET', path: '/v1/info', request: null, response: 'AgentInfo' },
+	{ method: 'GET', path: '/v1/models', request: null, response: 'ModelList' },
 	{ method: 'GET', path: '/v1/sessions', request: null, response: 'SessionList' },
 	{ method: 'POST', path: '/v1/sessions', request: 'CreateSessionRequest', response: 'Session' },
 	{ method: 'GET', path: '/v1/sessions/{id}', request: null, response: 'Session' },

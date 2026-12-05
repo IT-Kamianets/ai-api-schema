@@ -1,6 +1,6 @@
 {
   "name": "@wawjs/ai-api-schema",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "The contract between an agent and its apps: HTTP endpoints, streaming events, sessions and tool calls as JSON Schema.",
   "license": "MIT",
   "type": "module",

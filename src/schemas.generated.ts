@@ -88,6 +88,62 @@ export const schemas = {
 				],
 				"additionalProperties": false
 			},
+			"ModelInfo": {
+				"title": "ModelInfo",
+				"description": "A model the agent's provider can run.",
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"minLength": 1,
+						"description": "The name to pass as model when creating a session."
+					},
+					"label": {
+						"type": "string",
+						"description": "A readable name, when the provider has one."
+					},
+					"sizeBytes": {
+						"type": "integer",
+						"minimum": 0,
+						"description": "Download size of a local model."
+					}
+				},
+				"required": [
+					"id"
+				],
+				"additionalProperties": false
+			},
+			"ModelList": {
+				"title": "ModelList",
+				"description": "Returned by GET /v1/models: the models a new session may ask for. Agents without it answer 404; apps then offer only the default model.",
+				"type": "object",
+				"properties": {
+					"schemaVersion": {
+						"$ref": "session.json#/$defs/SchemaVersion"
+					},
+					"provider": {
+						"type": "string",
+						"description": "The provider's short name: ollama, anthropic."
+					},
+					"default": {
+						"type": "string",
+						"description": "The model new sessions use when they name none."
+					},
+					"models": {
+						"type": "array",
+						"items": {
+							"$ref": "#/$defs/ModelInfo"
+						}
+					}
+				},
+				"required": [
+					"schemaVersion",
+					"provider",
+					"default",
+					"models"
+				],
+				"additionalProperties": false
+			},
 			"ErrorCode": {
 				"title": "ErrorCode",
 				"enum": [

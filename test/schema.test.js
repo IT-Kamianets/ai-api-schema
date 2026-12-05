@@ -26,6 +26,7 @@ const exampleSchemas = {
 	'update-project.request.json': ['requests.json', 'UpdateProjectRequest'],
 	'project.json': ['project.json'],
 	'project-list.json': ['project.json', 'ProjectList'],
+	'model-list.json': ['agent.json', 'ModelList'],
 };
 
 const examplesDir = new URL('../examples/', import.meta.url);

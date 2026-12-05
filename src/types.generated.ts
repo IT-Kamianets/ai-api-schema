@@ -8,6 +8,13 @@
  */
 export type Access = 'read' | 'write' | 'delete' | 'execute' | 'network' | 'install' | 'publish';
 /**
+ * The ai-api-schema version the agent speaks, major.minor. An app compares it with the version it was built for.
+ *
+ * This interface was referenced by `AiApiSchema`'s JSON-Schema
+ * via the `definition` "SchemaVersion".
+ */
+export type SchemaVersion = string;
+/**
  * This interface was referenced by `AiApiSchema`'s JSON-Schema
  * via the `definition` "ErrorCode".
  */
@@ -19,13 +26,6 @@ export type ErrorCode =
 	| 'provider_error'
 	| 'tool_error'
 	| 'internal';
-/**
- * The ai-api-schema version the agent speaks, major.minor. An app compares it with the version it was built for.
- *
- * This interface was referenced by `AiApiSchema`'s JSON-Schema
- * via the `definition` "SchemaVersion".
- */
-export type SchemaVersion = string;
 /**
  * One streamed event of an agent turn, told apart by its type field. POST /v1/sessions/{id}/messages answers with a text/event-stream of these, one JSON object per data line.
  *
@@ -56,6 +56,44 @@ export interface ToolInfo {
 	name: string;
 	description: string;
 	access: Access[];
+}
+/**
+ * A model the agent's provider can run.
+ *
+ * This interface was referenced by `AiApiSchema`'s JSON-Schema
+ * via the `definition` "ModelInfo".
+ */
+export interface ModelInfo {
+	/**
+	 * The name to pass as model when creating a session.
+	 */
+	id: string;
+	/**
+	 * A readable name, when the provider has one.
+	 */
+	label?: string;
+	/**
+	 * Download size of a local model.
+	 */
+	sizeBytes?: number;
+}
+/**
+ * Returned by GET /v1/models: the models a new session may ask for. Agents without it answer 404; apps then offer only the default model.
+ *
+ * This interface was referenced by `AiApiSchema`'s JSON-Schema
+ * via the `definition` "ModelList".
+ */
+export interface ModelList {
+	schemaVersion: SchemaVersion;
+	/**
+	 * The provider's short name: ollama, anthropic.
+	 */
+	provider: string;
+	/**
+	 * The model new sessions use when they name none.
+	 */
+	default: string;
+	models: ModelInfo[];
 }
 /**
  * The body of every HTTP error response.

@@ -24,7 +24,7 @@ Or copy the files in `schemas/` into a project in any language.
 
 | File | Describes |
 |---|---|
-| `schemas/agent.json` | `AgentInfo` (GET /v1/info), `ToolInfo`, `Access`, `ErrorCode`, `ErrorResponse`. |
+| `schemas/agent.json` | `AgentInfo` (GET /v1/info), `ModelList` and `ModelInfo` (GET /v1/models), `ToolInfo`, `Access`, `ErrorCode`, `ErrorResponse`. |
 | `schemas/session.json` | `Session`, `SessionSummary`, `SessionList`, `SchemaVersion`. |
 | `schemas/message.json` | `Message` and its parts: `TextPart`, `ToolCallPart`, `ToolResultPart`. |
 | `schemas/event.json` | `Event`, one of seven streamed events told apart by `type`, and `Usage`. |
@@ -41,6 +41,7 @@ and every event carries `schemaVersion`.
 | Method and path | Body | Answer |
 |---|---|---|
 | `GET /v1/info` | | `AgentInfo` |
+| `GET /v1/models` | | `ModelList` (optional: an agent without it answers 404) |
 | `GET /v1/sessions` | | `SessionList` |
 | `POST /v1/sessions` | `CreateSessionRequest` | `Session` (201) |
 | `GET /v1/sessions/{id}` | | `Session` |
