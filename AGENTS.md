@@ -20,7 +20,7 @@ an example of every event and object in `examples/`, validated by `test/schema.t
 - `npm test` generates, builds `src/` to `dist/` and runs `node --test` on `test/**/*.test.js`. Tests import from `dist/`.
 - CI (`.github/workflows/ci.yml`) runs `npm test` on every push to `master` and on pull requests.
 - Published to npm as `@wawjs/ai-api-schema` only from pull requests (see "Pull requests and releases"). Other packages
-  depend on it through npm ranges (`^0.2.1`).
+  depend on it at an exact version (`"@wawjs/ai-api-schema": "0.2.1"`, owner decision 2026-12-20: never `^`, `~` or `||`).
 
 ## Framework rules
 
